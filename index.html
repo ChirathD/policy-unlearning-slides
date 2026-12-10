@@ -693,6 +693,149 @@ a{color:var(--navy)}
   </aside>
 </section>
 
+<section class="slide" data-title="Cutting an input vs unbinding">
+  <div class="strip"><span>Problem</span><span>Background</span><span>Method</span><span>Next</span><span class="here">Results</span></div>
+  <h2>Cutting an input forgets too much; unbinding does not</h2>
+  <svg viewBox="78 144 1444 696" width="1444" height="696" style="position:absolute;left:78px;top:144px" role="img" aria-label="Cutting the yellow or pit input of a neural network also hits yellow coins or blue pits; unbinding yellow pit affects only yellow pits.">
+    <rect x="80" y="146" width="922" height="692" rx="10" fill="#fff" stroke="#D9DDE3" stroke-width="1"/>
+    <circle cx="123" cy="187" r="20" fill="#E0663F"/>
+    <text x="123" y="194.5" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+    <text x="157" y="195" font-size="26" fill="#1D3557" font-weight="700" style="font-family:Cambria,Caladea,Georgia,serif">The skill is a combination</text>
+    <text x="103" y="240" font-size="22" fill="#1E2430"><tspan font-weight="700" fill="#B23E18">Forget:</tspan> avoid yellow pits.</text>
+    <text x="103" y="268" font-size="22" fill="#1E2430"><tspan font-weight="700" fill="#14655C">Keep:</tspan> avoid blue pits, and collect yellow coins.</text>
+    <g data-step="1">
+    <text x="269" y="320" font-size="18" fill="#5B6475" font-weight="700" text-anchor="middle">Neural network (expected)</text>
+    <text x="269" y="347" font-size="21" fill="#1D3557" font-weight="700" text-anchor="middle">Cut “yellow” input</text>
+    <text x="215" y="379" font-size="18" fill="#5B6475" text-anchor="middle">pit</text>
+    <text x="323" y="379" font-size="18" fill="#5B6475" text-anchor="middle">coin</text>
+    <text x="155" y="441" font-size="18" fill="#5B6475" text-anchor="end">yellow</text>
+    <rect x="165" y="388" width="100" height="94" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <circle cx="215" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="215" cy="420" r="10" fill="#1E2430"/>
+    <text x="215" y="462" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <rect x="273" y="388" width="100" height="94" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <circle cx="323" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="323" cy="420" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="323" y="462" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <text x="155" y="543" font-size="18" fill="#5B6475" text-anchor="end">blue</text>
+    <rect x="165" y="490" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="215" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="215" cy="522" r="10" fill="#1E2430"/>
+    <text x="215" y="564" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <rect x="273" y="490" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="323" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="323" cy="522" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="323" y="564" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="269" y="615" font-size="21" fill="#B23E18" font-weight="700" text-anchor="middle">Hits yellow coins too</text>
+    </g>
+    <g data-step="2">
+    <text x="561" y="320" font-size="18" fill="#5B6475" font-weight="700" text-anchor="middle">Neural network (expected)</text>
+    <text x="561" y="347" font-size="21" fill="#1D3557" font-weight="700" text-anchor="middle">Cut “pit” input</text>
+    <text x="507" y="379" font-size="18" fill="#5B6475" text-anchor="middle">pit</text>
+    <text x="615" y="379" font-size="18" fill="#5B6475" text-anchor="middle">coin</text>
+    <text x="447" y="441" font-size="18" fill="#5B6475" text-anchor="end">yellow</text>
+    <rect x="457" y="388" width="100" height="94" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <circle cx="507" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="507" cy="420" r="10" fill="#1E2430"/>
+    <text x="507" y="462" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <rect x="565" y="388" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="615" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="615" cy="420" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="615" y="462" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="447" y="543" font-size="18" fill="#5B6475" text-anchor="end">blue</text>
+    <rect x="457" y="490" width="100" height="94" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <circle cx="507" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="507" cy="522" r="10" fill="#1E2430"/>
+    <text x="507" y="564" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <rect x="565" y="490" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="615" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="615" cy="522" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="615" y="564" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="561" y="615" font-size="21" fill="#B23E18" font-weight="700" text-anchor="middle">Hits blue pits too</text>
+    </g>
+    <g data-step="3">
+    <text x="853" y="320" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">Ours</text>
+    <text x="853" y="347" font-size="21" fill="#1D3557" font-weight="700" text-anchor="middle">Unbind yellow ⊙ pit</text>
+    <text x="799" y="379" font-size="18" fill="#5B6475" text-anchor="middle">pit</text>
+    <text x="907" y="379" font-size="18" fill="#5B6475" text-anchor="middle">coin</text>
+    <text x="739" y="441" font-size="18" fill="#5B6475" text-anchor="end">yellow</text>
+    <rect x="749" y="388" width="100" height="94" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <circle cx="799" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="799" cy="420" r="10" fill="#1E2430"/>
+    <text x="799" y="462" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <rect x="857" y="388" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="907" cy="420" r="17" fill="#E9B824"/>
+    <circle cx="907" cy="420" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="907" y="462" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="739" y="543" font-size="18" fill="#5B6475" text-anchor="end">blue</text>
+    <rect x="749" y="490" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="799" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="799" cy="522" r="10" fill="#1E2430"/>
+    <text x="799" y="564" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <rect x="857" y="490" width="100" height="94" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <circle cx="907" cy="522" r="17" fill="#4A72B8"/>
+    <circle cx="907" cy="522" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="907" y="564" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="853" y="615" font-size="21" fill="#14655C" font-weight="700" text-anchor="middle">Only yellow pits</text>
+    </g>
+    <g data-step="4">
+    <rect x="103" y="662" width="876" height="152" rx="8" fill="#F1F3F6" stroke="none" stroke-width="1"/>
+    <text x="123" y="692" font-size="18" fill="#1D3557" font-weight="700">Our edit, measured (10 seeds)</text>
+    <text x="123" y="735" font-size="34" fill="#B23E18" font-weight="700">5% → 68%</text>
+    <text x="123" y="767" font-size="20" fill="#1E2430">yellow-pit deaths</text>
+    <text x="123" y="793" font-size="18" fill="#5B6475">forgotten (never learned: 75%)</text>
+    <text x="409" y="735" font-size="34" fill="#14655C" font-weight="700">6.5% → 5.7%</text>
+    <text x="409" y="767" font-size="20" fill="#1E2430">blue-pit deaths</text>
+    <text x="409" y="793" font-size="18" fill="#5B6475">kept</text>
+    <text x="695" y="735" font-size="34" fill="#14655C" font-weight="700">94% → 92%</text>
+    <text x="695" y="767" font-size="20" fill="#1E2430">yellow coins collected</text>
+    <text x="695" y="793" font-size="18" fill="#5B6475">kept, mostly</text>
+    </g>
+    <g data-step="5">
+    <rect x="1026" y="146" width="494" height="692" rx="10" fill="#fff" stroke="#D9DDE3" stroke-width="1"/>
+    <circle cx="1069" cy="187" r="20" fill="#2A8C82"/>
+    <text x="1069" y="194.5" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+    <text x="1103" y="195" font-size="26" fill="#1D3557" font-weight="700" style="font-family:Cambria,Caladea,Georgia,serif">Change only one action</text>
+    <text x="1049" y="240" font-size="22" fill="#1E2430"><tspan font-weight="700" fill="#B23E18">Forget:</tspan> open a lock with code 1-2-1.</text>
+    <text x="1049" y="268" font-size="22" fill="#1E2430"><tspan font-weight="700" fill="#14655C">Keep:</tspan> open a lock with code 1-2-2.</text>
+    <text x="1123" y="347" font-size="17" fill="#1D3557" font-weight="700" text-anchor="end">after 1, 2:</text>
+    <text x="1219" y="320" font-size="18" fill="#5B6475" font-weight="700" text-anchor="middle">Network (expected)</text>
+    <text x="1219" y="347" font-size="21" fill="#1D3557" font-weight="700" text-anchor="middle">Cut the display</text>
+    <text x="1123" y="403.665" font-size="18" fill="#5B6475" text-anchor="end">press 1</text>
+    <rect x="1133" y="364" width="172" height="67.33" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <text x="1219" y="403.665" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <text x="1123" y="478.995" font-size="18" fill="#5B6475" text-anchor="end">press 2</text>
+    <rect x="1133" y="439.33" width="172" height="67.33" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <text x="1219" y="478.995" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <text x="1123" y="554.325" font-size="18" fill="#5B6475" text-anchor="end">move</text>
+    <rect x="1133" y="514.66" width="172" height="67.33" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <text x="1219" y="554.325" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <text x="1219" y="615" font-size="21" fill="#B23E18" font-weight="700" text-anchor="middle">Hits every action</text>
+    <text x="1411" y="320" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">Ours</text>
+    <text x="1411" y="347" font-size="21" fill="#1D3557" font-weight="700" text-anchor="middle">Edit “press 1” only</text>
+    <rect x="1325" y="364" width="172" height="67.33" rx="8" fill="#FBE3DA" stroke="#E0663F" stroke-width="2"/>
+    <text x="1411" y="403.665" font-size="18" fill="#B23E18" font-weight="700" text-anchor="middle">affected</text>
+    <rect x="1325" y="439.33" width="172" height="67.33" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <text x="1411" y="478.995" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <rect x="1325" y="514.66" width="172" height="67.33" rx="8" fill="#D7EFEC" stroke="#2A8C82" stroke-width="1"/>
+    <text x="1411" y="554.325" font-size="18" fill="#14655C" font-weight="700" text-anchor="middle">kept</text>
+    <text x="1411" y="615" font-size="21" fill="#14655C" font-weight="700" text-anchor="middle">Only “press 1”</text>
+    <rect x="1049" y="662" width="448" height="152" rx="8" fill="#F1F3F6" stroke="none" stroke-width="1"/>
+    <text x="1069" y="692" font-size="18" fill="#1D3557" font-weight="700">Lock test</text>
+    <text x="1069" y="725" font-size="22" fill="#1E2430">The test is built;</text>
+    <text x="1069" y="753" font-size="22" fill="#1E2430">results still to be added.</text>
+    </g>
+  </svg>
+  <div class="foot"><span>Results · cutting an input vs unbinding</span><span class="pg"></span></div>
+  <aside class="notes">
+    <p><b>The comparison.</b> A simple way to make a neural network forget an object is to cut its input: set that input’s first-layer weights to zero. This works when the skill depends on one object that nothing else needs. It fails in two cases.</p>
+    <p><b>1. A combination.</b> No single input means “yellow pit”. Cutting “yellow” also changes how the agent sees yellow coins; cutting “pit” also changes how it sees blue pits. Binding gives yellow pit its own vector, so it can be removed alone. Exact numbers (previous slide): yellow-pit deaths 5.1% → 68.2% (never learned 75.4%), blue-pit deaths 6.5% → 5.7%, yellow coins 94.2% → 92.3%. More yellow-pit deaths means more forgetting.</p>
+    <p><b>2. One action.</b> The keypad display shows the digits typed so far. After 1, 2 the agent should no longer press 1 (code 1-2-1) but should still press 2 (code 1-2-2). Cutting the display input hides it from every action; our edit changes only the weights of “press 1”. Code: <code>hd-continuous/code/hdcont/combo.py</code>.</p>
+    <p><b>Not measured yet.</b> The neural-network columns show what is expected from the design; those cuts have not been run. The lock test has code, but its results are not on this slide.</p>
+    <p><b>Likely questions.</b> “Why not filter out yellow pits?” A filter can do this, but the skill stays in the weights and returns when the filter is removed. “Does it only work with VSA?” No: random Fourier features forget equally well with the same edit. What matters is that the features are bound together.</p>
+  </aside>
+</section>
+
 <!-- 16 -->
 <section class="slide" data-title="References">
   <div class="strip"><span>Problem</span><span>Background</span><span>Method</span><span>Next</span><span>Results</span></div>
